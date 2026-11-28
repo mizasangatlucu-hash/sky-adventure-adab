@@ -1,0 +1,35 @@
+SKY ADVENTURE: BERADAB LIVE — Panduan mentor
+20 soal (9 sedang, 11 sulit) • 4 babak • 3 mode pesawat
+
+MENJALANKAN DI LAPTOP / WI-FI YANG SAMA
+1. Ekstrak ZIP. Instal Node.js LTS dari https://nodejs.org/ (versi 18 atau lebih baru).
+2. Windows: klik MULAI-WINDOWS.bat. Mac/Linux: buka terminal di folder ini, ketik npm start.
+   Tidak ada dependensi eksternal. Tidak perlu npm install untuk penggunaan lokal.
+3. Host membuka http://localhost:3000. Terminal menampilkan alamat jaringan, misalnya http://192.168.1.10:3000 (contoh, gunakan IP yang benar-benar muncul).
+4. Peserta berada di Wi-Fi yang sama, membuka alamat jaringan tersebut di browser HP. Jika gagal, periksa firewall (izinkan Node.js pada jaringan privat), dan pastikan Wi-Fi tidak mengisolasi perangkat.
+5. Jangan tutup terminal selama sesi. Host membuat ruang, memilih waktu, lalu membagikan PIN. Peserta memasukkan PIN dan nama panggilan.
+   Untuk berbagi link otomatis yang berfungsi pada HP, host buka alamat IP jaringan, bukan localhost, saat membuat ruang.
+
+PUBLIKASI ONLINE (contoh: Render)
+1. Buat repository GitHub. Unggah ISI folder sky-beradab-live, bukan ZIP; pastikan package.json, server.js, questions.js, dan folder public ada di root.
+2. Di https://dashboard.render.com/ buat Web Service dari repository tersebut. Runtime Node, Build Command: npm install, Start Command: npm start, Root Directory kosong.
+3. Pilih paket sesuai kebutuhan, lalu deploy. Gunakan URL HTTPS yang diberikan layanan.
+4. Buka URL itu sebagai host; buat ruang lalu salin link untuk peserta. Tidak perlu akun peserta.
+5. Uji di dua perangkat sebelum acara. Server ini menyimpan sesi hanya di RAM; restart menghapus sesi. Ekspor CSV di akhir.
+   Hosting statis (Netlify Drop/GitHub Pages) tidak dapat menjalankan server ini.
+
+ALUR HOST
+Buat ruang -> mulai babak -> bahas materi -> mulai soal -> tutup soal atau tunggu timer -> bahas jawaban -> ranking -> berikutnya. Setelah 20 soal, tampilkan hasil akhir, unduh CSV.
+Waktu yang disarankan 30 detik sedang / 40 detik sulit; untuk mentoring tepat 30 menit gunakan 20/30 detik dan diskusi singkat. Bonus kecepatan sebaiknya OFF agar adil.
+
+KONTROL PESAWAT
+Sky Runner: geser kiri/kanan atau ketuk lajur pada arena; tekan TERBANG atau spasi. Gerbang bergerak mendekat, pesawat memilih lajur saat melintas.
+Sky Adventure: ketuk lokasi pulau atau gunakan arah kiri/kanan/atas/bawah, pesawat terbang ke sana. Tombol KE PULAU mengarah ke pulau pada lajur terdekat.
+Sky Shooter: sejajarkan pesawat dengan balon, tekan TEMBAK atau spasi. Cahaya mengenai balon, dan jawaban dipilih.
+Pilihan ganda: satu jawaban. Pilih dua: pilih dua balon/gerbang/pulau. Urutan: pilih keempatnya menurut urutan. Ketuk kartu untuk mengubah pilihan atau sebagai kontrol alternatif. Tekan Kirim jawaban sebelum waktu habis.
+Bintang adalah koleksi lokal kosmetik, tidak menambah nilai. Hindari awan badai agar bintang tidak berkurang. Tidak ada eliminasi atau pengurangan nilai karena kontrol pesawat. Skor 1000 untuk jawaban benar; bonus kecepatan opsional 0–200.
+Babak 1 Runner, babak 2 Adventure, babak 3 Shooter, babak 4 campuran.
+
+PRIVASI DAN BATAS
+Gunakan nama panggilan, bukan nama lengkap. Jangan bagikan token host. Ruangan dapat menampung hingga 100 peserta menurut batas kode; kapasitas tersebut belum diuji beban.
+Host sebaiknya tidak menutup tab atau mematikan server. Sesi tersimpan di tab browser dan RAM server, bukan database permanen. Jangan gunakan mode ini untuk ujian formal berisiko tinggi.
